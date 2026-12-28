@@ -31,7 +31,7 @@ nav{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:10px 0 14px;backgro
 .row button{flex:none}.row b{flex:none;font-size:15px}
 #msg{position:fixed;inset:40% 24px auto;text-align:center;font-size:18px}
 </style>
-<header><h1>Kharod house in 3D</h1><p id="hint">Drag to turn. Pinch or use + and − to zoom.</p></header>
+<header><h1>Kharod house in 3D</h1><p id="hint">Drag to turn. Pinch or use + and − to zoom.</p><a id="plans" href="plans.html">2D plans</a></header>
 <div id="msg">Loading the house…</div>
 <div id="labels" aria-hidden="true"></div>
 <div id="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button></div>
@@ -149,7 +149,7 @@ const show=(k,i)=>{mode=k;eye=null;const v=V[k];
   }else{const a=I[i];eye=new THREE.Vector3(a[1],a[3]+5.3,-a[2]);yaw=Math.atan2(a[4]-a[1],a[5]-a[2]);pit=-.1;r=66;$('hint').textContent=a[0]+': drag to look around.'}
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(v?k:'i'+i)));dirty=true};
 const btn=(p,t,k,f)=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=f;$(p).append(b)};
-for(const k in V)btn('views',V[k].n,k,()=>show(k));{const a=document.createElement('a');a.id='plans';a.href='plans.html';a.textContent='2D plans';document.querySelector('header').append(a)}I.forEach((a,i)=>btn('rooms',a[0],'i'+i,()=>show('in',i)));
+for(const k in V)btn('views',V[k].n,k,()=>show(k));I.forEach((a,i)=>btn('rooms',a[0],'i'+i,()=>show('in',i)));
 const zoom=f=>{r=eye?Math.min(85,Math.max(35,r*f)):Math.min(130,Math.max(18,r*f));dirty=true};
 $('in').onclick=()=>zoom(.85);$('out').onclick=()=>zoom(1.18);
 const turn=(dx,dy)=>{if(eye){yaw-=dx*.005;pit=Math.max(-1.2,Math.min(1.2,pit+dy*.005))}else{th-=dx*.007;ph=Math.max(.08,Math.min(1.5,ph-dy*.006))}dirty=true};
