@@ -97,8 +97,10 @@ const ground=H=>{const g=new THREE.Group(),w=(p,q,t,o,c)=>wall(g,0,H,p,q,t,o,c);
   box(g,15.8,1.5,0,5.6,2.6,1.4,'#476a73');box(g,15.8,.45,1.4,5.6,.6,1.3,'#3b5a62');for(const k of[13.2,18.4])box(g,k,1.5,1.4,.45,2.6,.6,'#3b5a62');
   box(g,15.8,5.2,0,3,1.7,1.2,WOOD);
   box(g,19.3,top(19.3)-.65,0,4.8,1.1,1.5,WOOD,-SL);if(H>5)box(g,19.3,top(19.3)-.12,2.7,4,.15,2.3,'#1d1f22',-SL);
-  box(g,29.3,9.5,0,2.2,7,2.7,'#c98b3c');box(g,29.3,9.5,2.7,2.3,7,.15,'#51433b');box(g,29.3,11.5,2.86,1.4,2,.1,'#1d1f22');box(g,29.3,7.6,2.86,1.3,1.7,.04,'#cfd6d8');
-  box(g,25.7,top(25.7)-1.2,0,2.2,2.1,Math.min(5.6,H),'#c9d0d3',-SL);if(H>5)box(g,29.7,11.5,6.2,1.5,2.2,3.3,'#8f999c');
+  box(g,29.3,11,0,2.2,10,2.7,'#c98b3c');box(g,29.3,11,2.7,2.3,10,.15,'#51433b');box(g,27.25,top(27.25)-1.1,0,2,2.1,2.7,'#c98b3c',-SL);box(g,27.25,top(27.25)-1.1,2.7,2,2.2,.15,'#51433b',-SL);
+  box(g,29.3,13.1,2.86,1.5,2,.1,'#1d1f22');for(const a of[-.45,.45])box(g,29.3,13.1+a,2.96,.6,.6,.08,'#8f999c');box(g,29.3,9.5,2.86,1.5,1.8,.05,'#dfe5e6');box(g,30.05,9.5,2.86,.12,.12,1,'#8f999c');
+  if(H>5)box(g,27.3,top(27.3)-.6,5,2.1,1.1,2.4,'#e6b767',-SL);
+  box(g,25.05,top(25.05)-1.2,0,2.2,2.1,Math.min(5.6,H),'#c9d0d3',-SL);if(H>5)box(g,29.7,13.1,6.2,1.5,2.2,3.3,'#8f999c');
   box(g,27.15,2.3,2.3,3.9,2.4,.18,WOOD);box(g,27.15,2.3,0,.5,.5,2.3,WOOD);for(const x of[26.2,28.1])for(const y of[.55,4.05]){box(g,x,y,0,1.1,1.1,1.5,'#b9653f');box(g,x,y+(y<2?-.45:.45),1.5,1.1,.15,1.5,'#b9653f')}
   wc(g,0,4,10.6);box(g,6.3,14.1,2.4,1.5,1,.5,'#ffffff');wall(g,0,H,[1.5,10.58],[1.5,12.1],.15);wall(g,0,H,[0,12.1],[1.58,12.1],.15);
   return g};
@@ -116,6 +118,9 @@ const first=H=>{const g=new THREE.Group(),B=10,w=(p,q,t,o,c)=>wall(g,B,H,p,q,t,o
   rail(g,[3,top(3)-3.1],[16.2,top(16.2)-3.1],0,0,B);
   leaf(g,B,H,15,top(15)-6.4,3,270);leaf(g,B,H,17.08,.6,3,0);leaf(g,B,H,17.08,11.55,2.7,0);leaf(g,B,H,4.7,7.5,2.5,270);
   bed(g,B,8.7,4.05,6.5,5.5);
+  fl([[25.2,11.9],[30.2,11.9],[30.2,top(30.2)],[25.2,top(25.2)]],'#a9ccd3');for(const[x,y,a,b]of[[27.7,11.9,5,.3],[25.2,13.95,.3,4.1],[30.2,13.8,.3,4]])box(g,x,y,B,a,b,.45,'#e9c9a0');
+  box(g,26.5,14.8,B,2,2,2.8,'#ffffff');box(g,26.5,13.78,B+.8,1.2,.08,1.2,'#5c6a70');box(g,29.2,15.6,B+1.9,.2,.5,.2,'#8f999c');
+  if(H>5){for(const x of[25.3,30.1])box(g,x,12,B,.2,.2,7,'#5b4a40');box(g,27.7,13.9,B+7,5.6,4.6,.12,'#9fb0b5')}
   const h=Math.min(7,H);box(g,3.3,11.3,B,3.2,1.8,h,'#a9713f');
   wc(g,B,.1,4.75,-Math.PI/2);box(g,4.45,3.9,B+2.4,1,1.5,.5,'#ffffff');
   wall(g,B,H,[1.5,10.58],[1.5,12.2],.15);wall(g,B,H,[0,10.58],[1.58,10.58],.15);
@@ -133,8 +138,8 @@ box(site,20.75,-1.6,-.6,5.5,1.7,.35,'#b08d68');
 for(const[x,y,s]of[[42,-3,1],[-9,-7,.85],[46,13,1.2]]){box(site,x,y,-1,.8,.8,6*s,'#7a5636');for(const[a,b,c,r]of[[0,0,8,3.6],[1.8,1,7,2.6],[-1.7,-.8,7,2.7]]){const m=new THREE.Mesh(new THREE.SphereGeometry(r*s,14,10),M('#5f8f49'));m.position.set(x+a*s,c*s,-y-b*s);m.castShadow=true;site.add(m)}}
 const parts={gc:ground(CUT),gf:ground(FULL),fc:first(CUT),ff:first(FULL),roof};for(const k in parts)S.add(parts[k]);
 
-const L={g:[[7.6,4.2,'Bedroom','12′ × 9′10″'],[18.2,9,'Drawing room','11′ × 17′4″'],[26.4,10.5,'Kitchen','open'],[27.2,2.3,'Dining','open'],[3.6,12.7,'Bath','7′6″ × 4′9″'],[9,16.7,'Stair','3′ wide']],
- f:[[12,5,'Bedroom','11′ × 11′7″'],[25.5,10.5,'Open terrace','16′ × 21′'],[2.5,3.4,'Bath','5′ × 7′6″'],[2.6,9.5,'Wardrobe','5′ × 4′6″'],[9,13.6,'Passage','3′ wide']]};
+const L={g:[[7.6,4.2,'Bedroom','12′ × 9′10″'],[18.2,9,'Drawing room','11′ × 17′4″'],[26.2,10.5,'Kitchen','L counter'],[27.2,2.3,'Dining','open'],[3.6,12.7,'Bath','7′6″ × 4′9″'],[9,16.7,'Stair','3′ wide']],
+ f:[[12,5,'Bedroom','11′ × 11′7″'],[25.2,2.6,'Open terrace','16′ × 21′'],[27.7,13,'Wash area','5′ × 4′'],[2.5,3.4,'Bath','5′ × 7′6″'],[2.6,9.5,'Wardrobe','5′ × 4′6″'],[9,13.6,'Passage','3′ wide']]};
 const V={house:{n:'Whole house',s:['gf','ff','roof'],c:[16.5,4,7.5],th:.5,ph:1.2,r:74,h:'Drag to turn. Pinch or use + and − to zoom.'},
  g:{n:'Ground floor',s:['gc'],c:[15.5,7.5,0],th:.12,ph:.62,r:56,l:'g',b:3,h:'Roof is off and walls are cut low so you can see in.'},
  f:{n:'First floor',s:['fc'],c:[16.5,6.5,10],th:.12,ph:.62,r:60,l:'f',b:13,h:'Roof is off and walls are cut low so you can see in.'}};
@@ -145,7 +150,7 @@ const show=(k,i)=>{mode=k;eye=null;const v=V[k];
   for(const p in parts)parts[p].visible=v?v.s.includes(p):p!=='gc'&&p!=='fc';
   $('labels').textContent='';tags.length=0;
   if(v){th=v.th;ph=v.ph;r=v.r;c.set(v.c[0],v.c[2]+2,-v.c[1]);if(k==='house')c.y=8;$('hint').textContent=v.h;
-    for(const[x,y,n,s]of v.l?L[v.l]:[]){const e=document.createElement('span');e.append(n);if(['Bath','Wardrobe','Passage','Stair','Kitchen','Dining'].includes(n))e.className='t';const m=document.createElement('small');m.textContent=s;e.append(m);$('labels').append(e);tags.push([e,new THREE.Vector3(x,v.b,-y)])}
+    for(const[x,y,n,s]of v.l?L[v.l]:[]){const e=document.createElement('span');e.append(n);if(['Bath','Wardrobe','Passage','Stair','Kitchen','Dining','Wash area'].includes(n))e.className='t';const m=document.createElement('small');m.textContent=s;e.append(m);$('labels').append(e);tags.push([e,new THREE.Vector3(x,v.b,-y)])}
   }else{const a=I[i];eye=new THREE.Vector3(a[1],a[3]+5.3,-a[2]);yaw=Math.atan2(a[4]-a[1],a[5]-a[2]);pit=-.1;r=66;$('hint').textContent=a[0]+': drag to look around.'}
   document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===(v?k:'i'+i)));dirty=true};
 const btn=(p,t,k,f)=>{const b=document.createElement('button');b.textContent=t;b.dataset.k=k;b.onclick=f;$(p).append(b)};
